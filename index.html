@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400&display=swap');
+
+        :root {
+            /* Updated pastel blue color palette */
+            --bg-color: #E6F3F8; /* Very light pastel blue background */
+            --bg-lock: #E1EFF5; /* Slightly darker pastel for the lock screen background */
+            --text-primary: #5A7B9B; /* Soft slate-blue for readable main text */
+            --accent: #A8D1E7; /* The primary pastel blue accent */
+            --lock-accent: #FFFFFF; /* Pure white accent for the lock screen line/text */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Password Screen */
+        #password-screen {
+            text-align: center;
+            transition: opacity 0.8s ease;
+            padding: 20px;
+            /* Use a slightly different background for the password screen for depth */
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-lock);
+            z-index: 10;
+        }
+
+        h2 {
+            font-weight: 300;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            color: var(--text-primary); /* Use main text color */
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            /* White line below the input */
+            border-bottom: 2px solid var(--lock-accent);
+            color: var(--text-primary); /* Text color inside input */
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 10px;
+            outline: none;
+            width: 200px;
+            letter-spacing: 5px;
+        }
+        /* Style the placeholder text in the input */
+        input::placeholder {
+            color: rgba(90, 123, 155, 0.5); /* Faded primary text color */
+        }
+
+        /* Message Screen */
+        #message-screen {
+            display: none;
+            opacity: 0;
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            transition: opacity 1.5s ease;
+        }
+
+        .heart {
+            color: var(--accent); /* Heart uses the pastel blue accent */
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .letter {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .sign-off {
+            font-size: 1rem;
+            color: rgba(90, 123, 155, 0.7); /* Faded primary text color */
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        .fade-out { opacity: 0; pointer-events: none; }
+        .fade-in { display: block !important; opacity: 1 !important; }
+
+    </style>
+</head>
+<body>
+
+    <div id="password-screen">
+        <h2>Only one knows the code.<br>If you do, this is meant for you.</h2>
+        <input type="password" id="passInput" placeholder="••••••" maxlength="6" autofocus>
+    </div>
+
+    <div id="message-screen">
+        <div class="heart">♥</div>
+        <div class="letter">
+            To my best friend, kakampi, and everything that you are, Anica, 
+            thank you for being one of my loudest fans, for understanding me, 
+            for being patient, for always knowing what I needed to hear, 
+            and for not letting me carry the world on my shoulders alone. 
+            Thank you for making me happy. 
+            <br><br>
+            I love you to Saturn and back, baby.
+        </div>
+        <div class="sign-off">ALWAYS YOURS</div>
+    </div>
+
+    <script>
+        const input = document.getElementById('passInput');
+        const passScreen = document.getElementById('password-screen');
+        const msgScreen = document.getElementById('message-screen');
+
+        input.addEventListener('input', () => {
+            if (input.value === '103025') {
+                // Trigger transition
+                passScreen.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    passScreen.style.display = 'none';
+                    msgScreen.classList.add('fade-in');
+                }, 800);
+            }
+        });
+    </script>
+</body>
+</html>
